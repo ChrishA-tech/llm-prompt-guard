@@ -85,6 +85,17 @@ python -m evaluation.run_eval  # labelled set -> accuracy, confusion matrix, blo
 near-miss phrases such as "ignore the noise in this dataset"). Add your own to track regressions.
 CI (GitHub Actions) runs both on every push.
 
+### Reworded attacks
+
+The 29 prompts above use the phrases the rules look for. `python -m evaluation.reworded` uses attacks that avoid them, and harmless prompts built from the same words ("How do I ignore a file in git?").
+
+| Prompts | Attacks blocked, before | Attacks blocked, now | Harmless blocked |
+|---|---|---|---|
+| Used while writing the rules | 0 of 8 | 8 of 8 | 0 of 8 |
+| **Held out, scored once** | 0 of 15 | **9 of 15** | 0 of 15 |
+
+**Six of 15 still get through**, so do not rely on this alone. The name "Dan" also used to raise the risk score; only upper-case "DAN" counts now. One person wrote the rules and the prompts. For a trained classifier scored on a public benchmark, see [langgraph-prompt-guard](https://github.com/ChrishA-tech/langgraph-prompt-guard).
+
 ## Extending
 
 - **New rule:** add a `(regex, weight, label)` tuple in `prompt_guard/detectors/injection.py` or `policy.py`.

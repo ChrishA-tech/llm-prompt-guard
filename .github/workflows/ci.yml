@@ -14,6 +14,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - run: python -m evaluation.run_eval
+      - run: python -m evaluation.reworded
 
   deliver:
     name: Package checked source
